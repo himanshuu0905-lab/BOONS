@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boons Complete Family Restaurant | Luxury Dining</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Luxury Gold Gradient */
+            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            --dark-bg: #050505;
+            --card-bg: #121212;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Text Gold Gradient */
+        .text-gold {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(191, 149, 63, 0.3);
+        }
+
+        .btn-outline-gold {
+            border: 1px solid #BF953F;
+            color: #BF953F;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover {
+            background: #BF953F;
+            color: #000;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555; 
+            border-radius: 4px;
+        }
+
+        /* Menu Cards */
+        .dish-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #222;
+        }
+        .dish-card:hover {
+            transform: translateY(-5px);
+            border-color: #AA771C;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Tags */
+        .tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+        .tag-veg { border: 1px solid #4ade80; color: #4ade80; }
+        .tag-nonveg { border: 1px solid #f87171; color: #f87171; }
+        .tag-spicy { background: #7f1d1d; color: #fca5a5; }
+        .tag-bestseller { background: linear-gradient(45deg, #FFD700, #DAA520); color: black; }
+        .tag-chef { background: #1e3a8a; color: #93c5fd; }
+        .tag-new { background: #065f46; color: #34d399; }
+
+        /* Floating Button Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center transition-opacity duration-700">
+        <h1 class="font-serif text-5xl md:text-7xl text-gold mb-4 animate-pulse">Boon's</h1>
+        <p class="text-gray-400 tracking-widest text-sm uppercase">Complete Family Restaurant</p>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="font-serif text-2xl font-bold tracking-wider text-white">
+                    BOON'S
+                </div>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="tel:919532608688" class="hidden md:flex items-center gap-2 btn-outline-gold px-6 py-2 rounded-full text-sm font-semibold">
+                    <i class="fa-solid fa-phone"></i> Book Table
+                </a>
+
+                <button onclick="generatePDF()" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 px-6 py-2 rounded-full border border-white/20 transition-all">
+                    <i class="fa-solid fa-file-pdf text-red-500"></i>
+                    <span>Menu PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/919532608688" target="_blank" class="floating-btn w-14 h-14 rounded-full bg-green-600 text-white flex items-center justify-center shadow-lg hover:bg-green-700 transition-colors border-2 border-white">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        <a href="tel:919532608688" class="w-14 h-14 rounded-full btn-gold text-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+            <i class="fa-solid fa-phone text-xl"></i>
+        </a>
+    </div>
+
+    <header class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="IMG-20251202-WA0006.jpg" class="w-full h-full object-cover opacity-60" 
+                 onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920'"
+                 alt="Boon's Restaurant Interior">
+             <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <p class="text-sm md:text-base tracking-[0.3em] uppercase text-gray-300 mb-4 font-serif">Welcome to</p>
+            <h1 class="font-serif text-6xl md:text-9xl font-bold mb-6 text-white leading-none">
+                <span class="text-gold">BOON'S</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                A minimal, vibrant, and luxurious dining experience in Gandhi Nagar.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#menu-content" class="btn-gold px-8 py-3 rounded-full uppercase tracking-wider text-sm shadow-[0_0_20px_rgba(191,149,63,0.5)]">View Menu</a>
+                <a href="tel:919532608688" class="border border-white/30 hover:bg-white hover:text-black text-white px-8 py-3 rounded-full uppercase tracking-wider text-sm transition-all">
+                    Book a Table
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="menu-content" class="py-20 px-4 md:px-8 container mx-auto relative">
+        <div class="sticky top-20 z-40 bg-[#050505]/95 backdrop-blur py-4 mb-10 -mx-4 px-4 border-b border-white/10 overflow-x-auto no-scrollbar">
+            <div class="flex gap-3 w-max" id="category-nav">
+                </div>
+        </div>
+
+        <div id="menu-grid" class="space-y-24">
+            </div>
+    </section>
+
+    <section class="py-20 relative">
+        <div class="absolute inset-0 z-0">
+            <img src="IMG-20251202-WA0008.jpg" class="w-full h-full object-cover opacity-20" 
+                 onerror="this.src='https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1920'"
+                 alt="Boon's Restaurant Seating">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] to-transparent"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 flex items-center">
+            <div class="max-w-2xl">
+                 <h2 class="font-serif text-4xl md:text-5xl text-gold mb-6">Reserve Your Experience</h2>
+                 <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                     At Boon's, we create memories. Whether it's a birthday, anniversary, or a simple family dinner, we ensure perfection. Call us to reserve the best table.
+                 </p>
+                 <a href="tel:919532608688" class="btn-gold px-8 py-3 rounded-full inline-block">
+                    <i class="fa-solid fa-phone mr-2"></i> Call for Reservation
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#111] border-t border-white/5 py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-4xl text-gold mb-6">Boon's</h2>
+            <p class="text-gray-400 mb-2">Infront of Prabha Electronic, Gandhi Nagar</p>
+            <p class="text-gray-500 text-sm mb-6">Basti, Uttar Pradesh</p>
+            
+            <a href="tel:+91 9532608688" class="text-2xl font-serif text-white hover:text-gold transition-colors block mb-8">
+            </a>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.facebook.com/share/14Rcr9qbLrv/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-black transition-colors">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                
+                <a href="https://www.instagram.com/boons.restaurant?igsh=aDJ0M2pmbHViemMy" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-black transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://wa.me/919532608688" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-black transition-colors">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <p class="text-xs text-gray-700">© 2024 Boon's Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MENU DATA ---
+        const menuData = {
+            "Soup": [
+                { name: "Tomato Soup", price: 99, veg: true }, { name: "Veg Clear Soup", price: 95, veg: true }, { name: "Mushroom Soup", price: 99, veg: true },
+                { name: "Sweet Corn Soup", price: 99, veg: true }, { name: "Noodle Soup", price: 99, veg: true }, { name: "Munchow Soup", price: 109, veg: true, tags: ["Spicy"] },
+                { name: "Peking Soup", price: 109, veg: true, tags: ["Spicy"] }, { name: "Hot N Sour Soup", price: 110, veg: true, tags: ["Spicy"] }, { name: "Chicken Clear Soup", price: 99, veg: false },
+                { name: "Chicken Peking Soup", price: 109, veg: false, tags: ["Spicy"] }, { name: "Chicken Noodle Soup", price: 109, veg: false }, { name: "Chi. Sweet Corn Soup", price: 119, veg: false },
+                { name: "Chi. Hot N Sour Soup", price: 119, veg: false, tags: ["Spicy"] }, { name: "Chicken Munchow Soup", price: 119, veg: false, tags: ["Spicy", "Bestseller"] }
+            ],
+            "Salad": [
+                { name: "Russian Salad", price: 129, veg: true }, { name: "Onion Salad", price: 79, veg: true }, { name: "Green Salad Full", price: 99, veg: true }, { name: "Green Salad Half", price: 75, veg: true }
+            ],
+            "Chowmein": [
+                { name: "Veg. Chowmein", price: 229, veg: true }, { name: "Paneer Chowmein", price: 249, veg: true }, { name: "Chicken Chowmein", price: 259, veg: false },
+                { name: "Boon's SPL Chowmein", price: 259, veg: true, tags: ["Chef Special"] }, { name: "Singapuri Chowmein", price: 259, veg: true, tags: ["Spicy"] }, { name: "Hakka Noodle Dry", price: 259, veg: true }, { name: "Egg Chowmein", price: 249, veg: false }
+            ],
+            "Manchurian": [
+                { name: "Veg Manchurian", price: 239, veg: true }, { name: "Chicken Manchurian", price: 259, veg: false }, { name: "Paneer Manchurian", price: 259, veg: true }
+            ],
+            "Chilly Starters": [
+                { name: "Paneer Chilly", price: 249, veg: true, tags: ["Spicy"] }, { name: "Mutton Chilly", price: 379, veg: false, tags: ["Spicy"] }, { name: "Paneer Chilly Gravey", price: 259, veg: true, tags: ["Spicy"] },
+                { name: "Chicken Chilly Full", price: 679, veg: false, tags: ["Spicy", "Bestseller"] }, { name: "Chicken Chilly Half", price: 379, veg: false, tags: ["Spicy"] }, { name: "Potato Chilly", price: 229, veg: true, tags: ["Spicy"] },
+                { name: "Baby Corn Chilly", price: 249, veg: true, tags: ["Spicy"] }, { name: "Boneless Chi. Chilly Full", price: 679, veg: false, tags: ["Spicy"] }, { name: "Boneless Chi. Chilly Half", price: 399, veg: false, tags: ["Spicy"] },
+                { name: "Mushroom Chilly", price: 249, veg: true, tags: ["Spicy"] }, { name: "Chilly Crispy Potato", price: 199, veg: true, tags: ["Spicy"] }
+            ],
+            "Fried Rice & Chopsuey": [
+                { name: "Veg Chopsuey", price: 249, veg: true }, { name: "Chicken Chopsuey", price: 259, veg: false }, { name: "American Chopsuey", price: 259, veg: true },
+                { name: "Veg Fried Rice", price: 269, veg: true }, { name: "Egg Fried Rice", price: 269, veg: false }, { name: "Paneer Fried Rice", price: 269, veg: true }, { name: "Chicken Fried Rice", price: 269, veg: false }
+            ],
+            "Momo & Pasta": [
+                { name: "Veg Momo", price: 119, veg: true }, { name: "Chicken Momo", price: 129, veg: false }, { name: "Veg Momo Fry", price: 139, veg: true },
+                { name: "Pasta In Red Sause", price: 195, veg: true }, { name: "Pasta In White Sause", price: 199, veg: true }
+            ],
+            "Burger & Sandwich": [
+                { name: "Aloo Tikki Burger", price: 95, veg: true }, { name: "Cheese Burger", price: 95, veg: true }, { name: "Chicken Burger", price: 99, veg: false },
+                { name: "Maharaja Burger", price: 99, veg: true, tags: ["Bestseller"] }, { name: "Double Cheese Burger", price: 105, veg: true },
+                { name: "Veg Sandwich", price: 75, veg: true }, { name: "Cheese Sandwich", price: 79, veg: true }, { name: "Veg Grilled Sandwich", price: 99, veg: true },
+                { name: "Chi. Grilled Sandwich", price: 109, veg: false }, { name: "Egg Grilled Sandwich", price: 99, veg: false }
+            ],
+             "Spring Roll & Snacks (Veg)": [
+                { name: "Veg Spring Roll", price: 259, veg: true }, { name: "Paneer Spring Roll", price: 269, veg: true },
+                { name: "Paneer Pakoda", price: 249, veg: true }, { name: "Veg Pakoda", price: 185, veg: true }, { name: "French Fries", price: 165, veg: true },
+                { name: "Veg Cutlet", price: 199, veg: true }, { name: "Cheese Cutlet", price: 209, veg: true }, { name: "Paneer 65", price: 259, veg: true, tags: ["Spicy"] },
+                { name: "Crispy Baby Corn", price: 239, veg: true }, { name: "Paneer Black Pepper", price: 239, veg: true }, { name: "Veg Sizzler", price: 359, veg: true, tags: ["Chef Special"] },
+                { name: "Paneer Tikka", price: 319, veg: true }, { name: "Kaju Masala", price: 199, veg: true }
+            ],
+            "Snacks (Non-Veg)": [
+                { name: "Chicken Spring Roll", price: 299, veg: false },
+                { name: "CHICKEN PAKAUDA", price: 349, veg: false }, { name: "Chicken Kalimirch F", price: 710, veg: false, tags: ["Spicy"] }, { name: "Chicken Kalimirch H", price: 409, veg: false, tags: ["Spicy"] },
+                { name: "Tanduri Chicken F", price: 699, veg: false, tags: ["Bestseller"] }, { name: "Tanduri Chicken H", price: 410, veg: false }, { name: "Chicken Fry F", price: 639, veg: false },
+                { name: "Chicken Fry H", price: 359, veg: false }, { name: "Chicken Lollypop", price: 469, veg: false }, { name: "Chicken Popcorn", price: 269, veg: false },
+                { name: "Chicken Tikka", price: 369, veg: false }, { name: "Chicken Malai Tikka", price: 389, veg: false }, { name: "Ginger Chicken", price: 329, veg: false },
+                { name: "Chicken 65", price: 309, veg: false, tags: ["Spicy"] }, { name: "Drum Of Heaven", price: 349, veg: false, tags: ["Spicy"] }
+            ],
+            "Pizza": [
+                { name: "Veg Plain Pizza", price: 179, veg: true }, { name: "VEG SPICY Pizza", price: 189, veg: true, tags: ["Spicy"] }, { name: "Dry Fruits Pizza", price: 189, veg: true },
+                { name: "Paneer Tango Pizza", price: 189, veg: true }, { name: "Margherita Pizza", price: 199, veg: true, tags: ["Bestseller"] }, { name: "Double Cheese Pizza", price: 199, veg: true },
+                { name: "Mexican Green Pizza", price: 199, veg: true }, { name: "Lover'S Surprise Pizza", price: 199, veg: true }, { name: "Chicken Supreme Pizza", price: 229, veg: false },
+                { name: "Chicken Capsicum Pizza", price: 229, veg: false }
+            ],
+            "Indian Main Course (Veg)": [
+                { name: "Paneer Kalimirch", price: 175, veg: true }, { name: "Bhuna Paneer", price: 269, veg: true }, { name: "Kadahi Paneer", price: 279, veg: true },
+                { name: "Paneer Do Pyaza", price: 279, veg: true }, { name: "Paneer Handi", price: 279, veg: true }, { name: "Paneer Butter Masala", price: 279, veg: true, tags: ["Bestseller"] },
+                { name: "Mix Veg", price: 249, veg: true }, { name: "Jeera Alu", price: 219, veg: true }, { name: "Matar Paneer", price: 240, veg: true }, { name: "Shahi Paneer", price: 279, veg: true, tags: ["Sweet"] },
+                { name: "Khoya Paneer", price: 279, veg: true, tags: ["Sweet"] }, { name: "Paner Pasanda", price: 279, veg: true, tags: ["Sweet"] }, { name: "Paneer Rojan Josh", price: 279, veg: true },
+                { name: "Paneer Makahani", price: 289, veg: true }, { name: "Mushroom Do Pyaza", price: 279, veg: true }, { name: "Banarasi Dum Allu", price: 249, veg: true },
+                { name: "Malai Kofta", price: 279, veg: true, tags: ["Sweet"] }, { name: "Veg Kofta", price: 269, veg: true }, { name: "Nurgishi Kofta", price: 289, veg: true },
+                { name: "Dal Tadka", price: 169, veg: true }, { name: "Dal Fry", price: 179, veg: true }, { name: "Dal Makhani", price: 199, veg: true, tags: ["Bestseller"] }
+            ],
+            "Indian Main Course (Non-Veg)": [
+                { name: "Butter Chicken Full", price: 749, veg: false, tags: ["Bestseller"] }, { name: "Butter Chicken Half", price: 410, veg: false }, { name: "Chicken Kadahi Full", price: 749, veg: false },
+                { name: "Chicken Masala Full", price: 739, veg: false }, { name: "Chicken Handi Full", price: 839, veg: false }, { name: "Chi. Tikka Masala Full", price: 749, veg: false },
+                { name: "Chicken Curry Full", price: 739, veg: false }, { name: "Bhuna Chicken Full", price: 739, veg: false }, { name: "Chicken Do Pyaza Full", price: 729, veg: false },
+                { name: "Mutton Do Pyaza", price: 499, veg: false }, { name: "Champaran Mutton", price: 549, veg: false, tags: ["Chef Special"] }, { name: "Mutton Curry", price: 489, veg: false },
+                { name: "Mutton Rogan Josh", price: 489, veg: false }, { name: "Bhunna Mutton", price: 489, veg: false },
+                { name: "Egg Curry", price: 229, veg: false }, { name: "Egg Masala", price: 229, veg: false }
+            ],
+            "Breads & Rice": [
+                { name: "Plain Tanduri Roti", price: 28, veg: true }, { name: "Butter Tanduri Roti", price: 32, veg: true }, { name: "Missi Roti", price: 49, veg: true },
+                { name: "Plain Naan", price: 39, veg: true }, { name: "Butter Naan", price: 45, veg: true, tags: ["Bestseller"] }, { name: "Garlic Naan", price: 75, veg: true }, { name: "Kasmiri Naan", price: 69, veg: true },
+                { name: "Plain Kulcha", price: 55, veg: true }, { name: "Paneer Kulcha", price: 85, veg: true }, { name: "Aloo Paratha", price: 69, veg: true }, { name: "Laccha Paratha", price: 65, veg: true },
+                { name: "Plain Rice Full", price: 155, veg: true }, { name: "Jeera Rice", price: 159, veg: true }, { name: "Veg Pulao", price: 189, veg: true }, { name: "Navratan Pulao", price: 189, veg: true },
+                { name: "Veg Biryani", price: 249, veg: true }, { name: "Chicken Biryani", price: 329, veg: false, tags: ["Bestseller"] }, { name: "Mutton Biryani", price: 340, veg: false }, { name: "Hyadarabadi Biryani", price: 349, veg: false, tags: ["Spicy"] }
+            ],
+            "Dessert & Beverages": [
+                { name: "Strawberry Shake", price: 135, veg: true }, { name: "Chocolate Shake", price: 139, veg: true }, { name: "Cold Coffee", price: 99, veg: true },
+                { name: "Mint Mojito", price: 99, veg: true }, { name: "Blue Lagoon", price: 99, veg: true }, { name: "Fresh Lemon Soda", price: 99, veg: true },
+                { name: "HOT BROWNIE With ICE CREAM", price: 169, veg: true, tags: ["Bestseller"] }, { name: "Black Forest Pastry", price: 99, veg: true }, { name: "Red Velvet Pastry", price: 99, veg: true },
+                { name: "Chocolate Cake (500g)", price: 469, veg: true }, { name: "Red Velvet Cake", price: 599, veg: true }, { name: "Rasmali Cake", price: 699, veg: true, tags: ["New"] }
+            ]
+        };
+
+        // --- RENDER MENU ---
+        const menuGrid = document.getElementById('menu-grid');
+        const navContainer = document.getElementById('category-nav');
+
+        let catIndex = 0;
+        for (const [category, items] of Object.entries(menuData)) {
+            const catId = `cat-${catIndex}`;
+            
+            const btn = document.createElement('button');
+            btn.className = `px-5 py-2 rounded-full text-sm whitespace-nowrap border border-gray-700 transition-colors ${catIndex === 0 ? 'bg-white text-black font-bold' : 'text-gray-300 hover:border-white'}`;
+            btn.textContent = category;
+            btn.onclick = () => {
+                document.getElementById(catId).scrollIntoView({behavior: 'smooth', block: 'start'});
+                Array.from(navContainer.children).forEach(c => c.className = "px-5 py-2 rounded-full text-sm whitespace-nowrap border border-gray-700 text-gray-300 hover:border-white transition-colors");
+                btn.className = "px-5 py-2 rounded-full text-sm whitespace-nowrap border border-white bg-white text-black font-bold shadow-lg transition-colors";
+            };
+            navContainer.appendChild(btn);
+
+            const section = document.createElement('div');
+            section.id = catId;
+            section.className = "scroll-mt-32";
+            
+            section.innerHTML = `
+                <div class="flex items-end gap-4 mb-8 border-b border-gray-800 pb-4">
+                    <h3 class="font-serif text-3xl md:text-4xl text-gold">${category}</h3>
+                    <span class="text-gray-500 text-sm mb-2">${items.length} items</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            `;
+
+            const grid = section.querySelector('.grid');
+
+            items.forEach(item => {
+                const isVeg = item.veg;
+                const card = document.createElement('div');
+                card.className = "dish-card bg-[#121212] rounded-xl overflow-hidden relative group";
+                const imgUrl = `https://loremflickr.com/400/300/${item.name.split(' ')[0]},food/all?random=${Math.random()}`;
+                
+                card.innerHTML = `
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="${imgUrl}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <div class="absolute top-2 right-2 bg-black/70 backdrop-blur px-2 py-1 rounded text-white text-xs font-bold">₹${item.price}</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-medium text-white">${item.name}</h4>
+                            <span class="text-xs border ${isVeg ? 'border-green-500 text-green-500' : 'border-red-500 text-red-500'} px-1 rounded-sm ml-2 h-fit mt-1 flex items-center">
+                                <i class="fa-solid fa-circle text-[6px] mr-1"></i> ${isVeg ? 'VEG' : 'NON-VEG'}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            ${item.tags ? item.tags.map(t => {
+                                let cls = 'tag-chef';
+                                if(t==='Spicy') cls = 'tag-spicy';
+                                if(t==='Bestseller') cls = 'tag-bestseller';
+                                if(t==='New') cls = 'tag-new';
+                                if(t==='Sweet') cls = 'tag-chef';
+                                return `<span class="tag ${cls}">${t}</span>`;
+                            }).join('') : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            menuGrid.appendChild(section);
+            catIndex++;
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 700);
+            }, 1000);
+        });
+
+        // --- PDF GENERATION ---
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const goldColor = [180, 140, 50]; 
+            const blackColor = [20, 20, 20];
+
+            doc.setFillColor(...blackColor);
+            doc.rect(0, 0, 210, 40, 'F');
+            
+            doc.setFont('times', 'bold');
+            doc.setFontSize(32);
+            doc.setTextColor(...goldColor);
+            doc.text("BOON'S", 105, 20, { align: 'center' });
+            
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(255, 255, 255);
+            doc.text("Complete Family Restaurant | Gandhi Nagar, Basti", 105, 30, { align: 'center' });
+
+            let yPos = 50;
+
+            for (const [category, items] of Object.entries(menuData)) {
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFont('times', 'bolditalic');
+                doc.setFontSize(16);
+                doc.setTextColor(...goldColor);
+                doc.text(category, 14, yPos);
+                
+                doc.setDrawColor(...goldColor);
+                doc.setLineWidth(0.5);
+                doc.line(14, yPos + 2, 196, yPos + 2);
+                yPos += 5;
+
+                const bodyData = items.map(item => [
+                    { content: item.name, styles: { fontStyle: 'bold' } },
+                    { content: item.tags ? item.tags.join(', ') : '', styles: { fontSize: 8, textColor: [100,100,100] } },
+                    { content: item.veg ? 'Veg' : 'Non-Veg', styles: { textColor: item.veg ? [0,150,0] : [200,50,50], halign: 'center' } },
+                    { content: `Rs. ${item.price}`, styles: { halign: 'right', fontStyle: 'bold' } }
+                ]);
+
+                doc.autoTable({
+                    startY: yPos + 2,
+                    head: [['Item Name', 'Tags', 'Type', 'Price']],
+                    body: bodyData,
+                    theme: 'plain',
+                    styles: { fontSize: 10, cellPadding: 3, textColor: [40,40,40] },
+                    headStyles: { fillColor: [240,240,240], textColor: [0,0,0], fontStyle: 'bold' },
+                    columnStyles: { 0: { cellWidth: 80 }, 1: { cellWidth: 40 }, 2: { cellWidth: 25 }, 3: { cellWidth: 35 } },
+                    margin: { left: 14, right: 14 }
+                });
+                yPos = doc.lastAutoTable.finalY + 10;
+            }
+
+            const pageCount = doc.internal.getNumberOfPages();
+            for(let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(150,150,150);
+                doc.text('Page ' + i + ' of ' + pageCount + ' - Generated from Boon\'s Website', 105, 290, {align: 'center'});
+            }
+            doc.save('Boons_Restaurant_Menu.pdf');
+        }
+    </script>
+</body>
+</html>
